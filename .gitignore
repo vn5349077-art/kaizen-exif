@@ -1,0 +1,5 @@
+android/build/
+android/signing/
+dist/
+*.idsig
+.DS_Store
