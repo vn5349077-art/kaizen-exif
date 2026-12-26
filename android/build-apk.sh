@@ -11,8 +11,12 @@ JAVA_HOME="${JAVA_HOME:-$TOOLS_DIR/jdk}"
 ANDROID_HOME="${ANDROID_HOME:-$TOOLS_DIR/android-sdk}"
 BUILD_TOOLS="$ANDROID_HOME/build-tools/35.0.1"
 ANDROID_JAR="$ANDROID_HOME/platforms/android-35/android.jar"
-KEYSTORE="$ANDROID_DIR/signing/debug.keystore"
-FINAL_APK="$OUTPUT_DIR/EXIF-Scrambler.apk"
+KEYSTORE="${KEYSTORE:-$ANDROID_DIR/signing/debug.keystore}"
+KEY_ALIAS="${KEY_ALIAS:-androiddebugkey}"
+KEY_PASS="${KEY_PASS:-android}"
+VERSION_CODE="${VERSION_CODE:-1}"
+VERSION_NAME="${VERSION_NAME:-1.0}"
+FINAL_APK="${FINAL_APK:-$OUTPUT_DIR/EXIF-Scrambler.apk}"
 
 export JAVA_HOME ANDROID_HOME
 export PATH="$JAVA_HOME/bin:$BUILD_TOOLS:$PATH"
@@ -57,8 +61,8 @@ cp "$PROJECT_DIR/web/index.html" "$APP_DIR/assets/index.html"
   --java "$BUILD_DIR/generated" \
   --min-sdk-version 24 \
   --target-sdk-version 35 \
-  --version-code 1 \
-  --version-name 1.0 \
+  --version-code "$VERSION_CODE" \
+  --version-name "$VERSION_NAME" \
   "$BUILD_DIR/compiled/resources.zip"
 
 mapfile -t JAVA_SOURCES < <(
@@ -94,9 +98,9 @@ mapfile -t CLASS_FILES < <(
 if [[ ! -f "$KEYSTORE" ]]; then
   "$JAVA_HOME/bin/keytool" -genkeypair \
     -keystore "$KEYSTORE" \
-    -storepass android \
-    -keypass android \
-    -alias androiddebugkey \
+    -storepass "$KEY_PASS" \
+    -keypass "$KEY_PASS" \
+    -alias "$KEY_ALIAS" \
     -keyalg RSA \
     -keysize 2048 \
     -validity 10000 \
@@ -105,9 +109,9 @@ fi
 
 "$BUILD_TOOLS/apksigner" sign \
   --ks "$KEYSTORE" \
-  --ks-key-alias androiddebugkey \
-  --ks-pass pass:android \
-  --key-pass pass:android \
+  --ks-key-alias "$KEY_ALIAS" \
+  --ks-pass "pass:$KEY_PASS" \
+  --key-pass "pass:$KEY_PASS" \
   --out "$FINAL_APK" \
   "$BUILD_DIR/aligned.apk"
 

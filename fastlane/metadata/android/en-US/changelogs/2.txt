@@ -1,0 +1,1 @@
+First public release of Kaizen Exif: offline EXIF/GPS/XMP removal, deep scrub, scrambled filenames, verified clean output, single and ZIP save.

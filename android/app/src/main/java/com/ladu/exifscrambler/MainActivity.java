@@ -192,7 +192,7 @@ public class MainActivity extends Activity {
                 String folder;
                 if (Build.VERSION.SDK_INT >= Build.VERSION_CODES.Q) {
                     saveToDownloads(safeName, safeMime, bytes);
-                    folder = "Downloads/EXIF Scrambler";
+                    folder = "Downloads/Kaizen Exif";
                 } else {
                     saveToAppDownloads(safeName, safeMime, bytes);
                     folder = "the app Downloads folder";
@@ -214,7 +214,7 @@ public class MainActivity extends Activity {
             values.put(MediaStore.Downloads.DISPLAY_NAME, filename);
             values.put(MediaStore.Downloads.MIME_TYPE, mimeType);
             values.put(MediaStore.Downloads.RELATIVE_PATH,
-                    Environment.DIRECTORY_DOWNLOADS + "/EXIF Scrambler");
+                    Environment.DIRECTORY_DOWNLOADS + "/Kaizen Exif");
             values.put(MediaStore.Downloads.IS_PENDING, 1);
 
             Uri uri = resolver.insert(MediaStore.Downloads.EXTERNAL_CONTENT_URI, values);

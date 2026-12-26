@@ -15,9 +15,9 @@ Remove hidden photo metadata on your device — GPS location, camera/lens and se
 
 ## Downloads
 
-- `EXIF-Scrambler.apk` — Android 7.0+ (API 24+), direct install, debug-signed. Cleaned photos save to `Downloads/EXIF Scrambler`.
-- `EXIF-Scrambler-iOS-Xcode.zip` — iOS 16+ SwiftUI/WKWebView Xcode project. Open in Xcode on a Mac, choose your team in Signing & Capabilities, and Run. No installable .ipa is included (Apple signing required).
-- `EXIF-Scrambler-mobile-source.zip` — full source (web core, Android, iOS, tests).
+- `Kaizen-Exif.apk` — Android 7.0+ (API 24+), direct install, debug-signed. Cleaned photos save to `Downloads/EXIF Scrambler`.
+- `Kaizen-Exif-iOS-Xcode.zip` — iOS 16+ SwiftUI/WKWebView Xcode project. Open in Xcode on a Mac, choose your team in Signing & Capabilities, and Run. No installable .ipa is included (Apple signing required).
+- `Kaizen-Exif-source.zip` — full source (web core, Android, iOS, tests).
 - `SHA256SUMS.txt` — checksums for the files above.
 
 ## Notes

@@ -1,0 +1,14 @@
+Kaizen Exif removes hidden metadata from your photos before you share them — GPS location, camera and lens details, serial numbers, timestamps, author and software tags, EXIF, XMP and IPTC blocks, comments, PNG text chunks, embedded thumbnails, ICC colour profiles and data appended after the image.
+
+Everything happens on your device. Kaizen Exif has no internet permission, no accounts, no ads and no trackers, and it asks for no Android permissions at all.
+
+Features:
+• JPEG, PNG, WebP and GIF cleaned at byte level, so image quality is untouched
+• Deep scrub mode re-encodes pixels for maximum removal
+• Photo rotation is preserved correctly
+• Random scrambled filenames (can be turned off)
+• Every cleaned photo is re-scanned and verified before saving
+• Save one photo or all cleaned photos as a ZIP
+• Built-in demo photo with fake EXIF so you can try it safely
+
+Cleaned photos are saved to Downloads/Kaizen Exif.

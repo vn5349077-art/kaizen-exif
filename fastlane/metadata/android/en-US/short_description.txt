@@ -1,0 +1,1 @@
+Remove GPS, camera and EXIF data from photos, fully offline.
